@@ -1,0 +1,113 @@
+import type { IconType } from "react-icons";
+import {
+  SiBootstrap,
+  SiCss,
+  SiDjango,
+  SiDocker,
+  SiExpress,
+  SiFigma,
+  SiFirebase,
+  SiFlask,
+  SiFramer,
+  SiGit,
+  SiGithub,
+  SiGooglecloud,
+  SiHtml5,
+  SiJavascript,
+  SiJquery,
+  SiJsonwebtokens,
+  SiKotlin,
+  SiLaravel,
+  SiMongodb,
+  SiMysql,
+  SiNetlify,
+  SiNextdotjs,
+  SiNodedotjs,
+  SiPhp,
+  SiPostgresql,
+  SiPostman,
+  SiPrisma,
+  SiPython,
+  SiReact,
+  SiSass,
+  SiSupabase,
+  SiTailwindcss,
+  SiTypescript,
+  SiVercel,
+  SiVite,
+  SiVuedotjs,
+  SiWordpress,
+} from "react-icons/si";
+import { FaDatabase, FaJava } from "react-icons/fa6";
+
+/**
+ * Map a skill/tech name to a brand logo.
+ * Keys are lowercase with spaces and dots removed,
+ * so "Next.js", "next js" and "NextJS" all resolve.
+ */
+const techIcons: Record<string, IconType> = {
+  react: SiReact,
+  reactjs: SiReact,
+  nextjs: SiNextdotjs,
+  next: SiNextdotjs,
+  typescript: SiTypescript,
+  ts: SiTypescript,
+  javascript: SiJavascript,
+  js: SiJavascript,
+  html: SiHtml5,
+  html5: SiHtml5,
+  css: SiCss,
+  css3: SiCss,
+  tailwind: SiTailwindcss,
+  tailwindcss: SiTailwindcss,
+  bootstrap: SiBootstrap,
+  sass: SiSass,
+  jquery: SiJquery,
+  vue: SiVuedotjs,
+  vuejs: SiVuedotjs,
+  nodejs: SiNodedotjs,
+  node: SiNodedotjs,
+  express: SiExpress,
+  expressjs: SiExpress,
+  mongodb: SiMongodb,
+  mongo: SiMongodb,
+  mysql: SiMysql,
+  postgresql: SiPostgresql,
+  postgres: SiPostgresql,
+  supabase: SiSupabase,
+  firebase: SiFirebase,
+  prisma: SiPrisma,
+  python: SiPython,
+  php: SiPhp,
+  laravel: SiLaravel,
+  django: SiDjango,
+  flask: SiFlask,
+  java: FaJava,
+  sql: FaDatabase,
+  database: FaDatabase,
+  git: SiGit,
+  github: SiGithub,
+  figma: SiFigma,
+  vercel: SiVercel,
+  netlify: SiNetlify,
+  docker: SiDocker,
+  postman: SiPostman,
+  wordpress: SiWordpress,
+  vite: SiVite,
+  framer: SiFramer,
+  framermotion: SiFramer,
+  jwt: SiJsonwebtokens,
+  jwtjsonwebtokens: SiJsonwebtokens,
+  kotlin: SiKotlin,
+  googlecloud: SiGooglecloud,
+};
+
+/** Normalize "Next.js" → "nextjs" for lookups. */
+export function normalizeTechName(name: string) {
+  return name.trim().toLowerCase().replace(/[\s.+#-]/g, "");
+}
+
+/** Return the brand icon for a tech name, or null when unknown. */
+export function getTechIcon(name: string): IconType | null {
+  return techIcons[normalizeTechName(name)] ?? null;
+}
